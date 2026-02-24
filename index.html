@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LakChao Production</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mitr', 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            flex-shrink: 0;
+        }
+        
+        .desktop-nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .desktop-nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .desktop-nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        /* Dropdown Menu Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(15, 15, 15, 0.95);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 1;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 5px 0;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6b35;
+            color: #000;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .desktop-social-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .desktop-social-links a {
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .desktop-social-links a:hover {
+            color: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        .desktop-social-links svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        
+        .hamburger-menu { display: none; }
+        .nav-menu-container { display: none; }
+
+        /* Hero Section */
+        .hero { 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background-color: #000;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-slideshow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .hero-slideshow .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: imageFade 24s infinite;
+            z-index: 1;
+        }
+
+        .hero-slideshow .slide:nth-child(1) { animation-delay: 0s; }
+        .hero-slideshow .slide:nth-child(2) { animation-delay: 6s; }
+        .hero-slideshow .slide:nth-child(3) { animation-delay: 12s; }
+        .hero-slideshow .slide:nth-child(4) { animation-delay: 18s; }
+
+        @keyframes imageFade {
+            0% { opacity: 0; transform: scale(1.1); }
+            8% { opacity: 1; transform: scale(1); }
+            25% { opacity: 1; transform: scale(1); }
+            33% { opacity: 0; transform: scale(1.1); }
+            100% { opacity: 0; }
+        }
+        
+        .hero-content { 
+            text-align: center; 
+            z-index: 10;
+            position: relative; 
+            padding: 0 20px;
+        }
+        .hero h1 { 
+            font-size: clamp(3rem, 6vw, 6rem); 
+            font-weight: 500; 
+            margin-bottom: 20px; 
+            background: linear-gradient(45deg, #fff, #ff6b35); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            animation: fadeInUp 1s ease-out; 
+        }
+        .hero p { 
+            font-size: clamp(1.2rem, 2vw, 1.5rem); 
+            margin-bottom: 40px; 
+            opacity: 0.8; 
+            animation: fadeInUp 1s ease-out 0.3s both; 
+        }
+        .cta-button { 
+            display: inline-block; 
+            padding: 15px 40px; 
+            background: linear-gradient(45deg, #ff6b35, #ff8c42); 
+            color: #000; 
+            text-decoration: none; 
+            font-weight: 500; 
+            border-radius: 50px; 
+            transition: all 0.3s ease; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            border: none;
+            cursor: pointer;
+        }
+        .cta-button:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4); 
+        }
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* Generic Section Styles */
+        .section-padding { padding: 100px 0; }
+        .bg-dark { background: #111; }
+        .bg-black { background: #000; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        .section-title { 
+            text-align: center; 
+            font-size: 3rem; 
+            font-weight: 700; 
+            margin-bottom: 60px; 
+            background: linear-gradient(45deg, #ffffff, #aaaaaa); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+        }
+
+        /* Service Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-card:hover, .category-card.active {
+            border-color: #ff6b35;
+            background: rgba(255, 107, 53, 0.05);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.15);
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            fill: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        .category-card h3 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .category-card p {
+            color: #aaa;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 10px 25px;
+            background: transparent;
+            color: #ff6b35;
+            border: 1px solid #ff6b35;
+            border-radius: 50px;
+            font-family: 'Mitr', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .category-card:hover .btn-outline, .category-card.active .btn-outline {
+            background: #ff6b35;
+            color: #000;
+        }
+
+        /* Pricing Container Styles */
+        .pricing-section-container {
+            display: none; 
+            animation: fadeIn 0.5s ease;
+            padding-top: 40px;
+            border-top: 1px dashed #333;
+        }
+
+        .pricing-section-container.active { display: block; }
+
+        .pricing-section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #ff6b35;
+            margin-bottom: 40px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: #151515;
+            border-radius: 15px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.15);
+        }
+
+        .package-name { font-size: 1.5rem; color: #fff; text-align: center; margin-bottom: 10px; }
+        .package-price { font-size: 2.5rem; color: #ff6b35; text-align: center; font-weight: 700; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        .feature-category { font-size: 1.1rem; color: #ff6b35; margin: 20px 0 10px; font-weight: 500; }
+        .feature-list { list-style: none; padding: 0; margin-bottom: 10px; flex-grow: 1; }
+        .feature-list li { margin-bottom: 8px; color: #ccc; font-size: 0.95rem; display: flex; align-items: flex-start; line-height: 1.5; }
+        .feature-list li span.icon { margin-right: 10px; font-size: 1.1rem; }
+        .check { color: #4caf50; }
+        .cross { color: #f44336; opacity: 0.5;}
+        
+        .view-portfolio-wrapper { text-align: center; margin-top: 50px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === Portfolio Showcase Section === */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .showcase-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            text-decoration: none;
+            display: block;
+            background: #222;
+        }
+
+        .showcase-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .showcase-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            transition: background 0.3s ease;
+        }
+
+        .showcase-item:hover .showcase-overlay {
+            background: linear-gradient(to top, rgba(255, 107, 53, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+        }
+
+        .showcase-title {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .showcase-desc {
+            color: #ff6b35;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .showcase-item:hover .showcase-title {
+            transform: translateY(-5px);
+        }
+
+        .showcase-item:hover .showcase-desc {
+            color: #fff;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            align-items: flex-start;
+            gap: 60px;
+        }
+        .about-image-container { width: 100%; position: sticky; top: 120px; }
+        .about-info-container p { font-size: 1.1rem; line-height: 1.9; color: #ccc; margin-bottom: 20px; }
+        .about-intro { font-size: 1.2rem; color: #fff; }
+        .about-subsection { margin-top: 40px; }
+        .about-subsection h3 { font-size: 1.5rem; color: #ff6b35; margin-bottom: 20px; border-left: 3px solid #ff6b35; padding-left: 15px; }
+        .experience-list { list-style: none; padding-left: 0; }
+        .experience-list li { font-size: 1.1rem; color: #ccc; margin-bottom: 10px; display: flex; align-items: center; }
+        .experience-list .highlight { color: #ff6b35; font-size: 1.2rem; margin-right: 15px; }
+        .skills-category { margin-bottom: 15px; }
+        .skills-category h4 { font-size: 1.1rem; color: #fff; font-weight: 500; margin-bottom: 5px; }
+        .skills-category p { font-size: 1rem; color: #ccc; margin: 0; }
+        
+        .contact-links { display: flex; flex-direction: column; gap: 15px; }
+        .contact-links a { display: inline-flex; align-items: center; gap: 15px; color: #ccc; text-decoration: none; font-size: 1.1rem; transition: color 0.3s ease; }
+        .contact-links a:hover { color: #ff6b35; }
+        .contact-links svg { width: 24px; height: 24px; }
+        
+        /* Team Members Section */
+        .team-section {
+            margin-top: 80px;
+            padding-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+            justify-items: center;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #333;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover img {
+            border-color: #ff6b35;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.2);
+        }
+
+        .team-member h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .team-member p {
+            color: #ff6b35;
+            font-size: 0.9rem;
+        }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Footer */
+        .footer { background-color: #000; color: #ccc; padding: 80px 40px; border-top: 1px solid #222; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 50px; }
+        .footer-column { display: flex; flex-direction: column; gap: 15px; }
+        .footer-column h4 { font-size: 1rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .footer-column p, .footer-column ul, .footer-column li { margin: 0; padding: 0; list-style: none; font-size: 0.9rem; line-height: 1.9; }
+        .footer-column a { color: #ccc; text-decoration: none; transition: color 0.3s ease; }
+        .footer-column a:hover { color: #ff6b35; }
+        .footer-logo { font-size: 24px; font-weight: bold; color: #ff6b35 !important; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .footer-cta-button {
+            display: inline-block; background-color: #ff6b35; color: #000 !important; padding: 12px 25px;
+            border-radius: 5px; font-weight: normal; font-family: 'Mitr', 'Arial', sans-serif; font-size: 1rem;
+            border: none; cursor: pointer; text-align: center; transition: all 0.3s ease; max-width: 200px; 
+        }
+        .footer-cta-button:hover { background-color: #ff8c42; transform: translateY(-2px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #222; }
+        .footer-bottom p { font-size: 0.8rem; color: #777; }
+        
+        /* Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+            display: none; align-items: center; justify-content: center; z-index: 2000;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.visible { display: flex; opacity: 1; }
+        .modal-overlay .modal-content {
+            background: linear-gradient(135deg, #1f1f1f, #2b2b2b); padding: 40px; border-radius: 15px;
+            text-align: center; position: relative; border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 90%; max-width: 450px; transform: scale(0.95); transition: transform 0.3s ease;
+        }
+        .modal-overlay.visible .modal-content { transform: scale(1); }
+        .modal-overlay .modal-content h3 { font-size: 1.8rem; color: #fff; margin-bottom: 30px; }
+        .modal-close-btn {
+            position: absolute; top: 10px; right: 15px; background: none; border: none;
+            color: #888; font-size: 2.5rem; font-weight: 300; cursor: pointer; line-height: 1; transition: all 0.3s ease;
+        }
+        .modal-close-btn:hover { color: #ff6b35; transform: rotate(90deg); }
+        .modal-contact-links { display: flex; flex-direction: column; gap: 15px; }
+        .contact-option {
+            display: flex; align-items: center; padding: 15px 20px; background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px; text-decoration: none; color: #fff; transition: all 0.3s ease; border: 1px solid transparent;
+        }
+        .contact-option:hover { background-color: rgba(255, 107, 53, 0.1); border-color: #ff6b35; transform: translateY(-2px); }
+        .contact-option svg { width: 28px; height: 28px; fill: #ff6b35; margin-right: 15px; }
+        .contact-option span { font-size: 1.1rem; font-weight: 500; }
+
+        /* Responsive Media Queries */
+        @media (max-width: 992px) {
+            .nav { padding: 15px 20px; }
+            .desktop-nav-links, .desktop-social-links { display: none; }
+            .hamburger-menu {
+                display: flex; flex-direction: column; justify-content: space-around; width: 30px; height: 25px;
+                background: transparent; border: none; cursor: pointer; padding: 0; z-index: 1010;
+            }
+            .hamburger-menu .bar { display: block; width: 100%; height: 3px; background-color: #fff; border-radius: 2px; transition: all 0.3s ease-in-out; }
+            .hamburger-menu.open .bar:nth-child(1) { transform: rotate(45deg) translate(7px, 7px); }
+            .hamburger-menu.open .bar:nth-child(2) { opacity: 0; }
+            .hamburger-menu.open .bar:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+            .nav-menu-container {
+                display: flex; position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100vh;
+                background: rgba(10, 10, 10, 0.98); backdrop-filter: blur(15px); flex-direction: column;
+                justify-content: center; align-items: center; transition: right 0.4s ease-in-out; z-index: 1005;
+            }
+            .nav-menu-container.open { right: 0; }
+            .close-menu-btn {
+                position: absolute; top: 15px; right: 25px; background: none; border: none;
+                color: #fff; font-size: 2.5rem; font-weight: 300; cursor: pointer; line-height: 1; transition: color 0.3s ease, transform 0.3s ease;
+            }
+            .close-menu-btn:hover { color: #ff6b35; transform: rotate(90deg); }
+            
+            .mobile-nav-links { display: flex; flex-direction: column; text-align: center; gap: 20px; list-style: none; padding: 0; }
+            .mobile-nav-links > li > a { font-size: 1.5rem; color: #fff; text-decoration: none; padding: 10px; transition: color 0.3s ease; cursor: pointer; }
+            .mobile-nav-links > li > a:hover { color: #ff6b35; }
+            
+            .mobile-nav-links .dropdown-content { position: static; display: none; background: rgba(255,255,255,0.05); box-shadow: none; transform: none; margin-top: 10px; border: none; }
+            .mobile-nav-links .dropdown.active .dropdown-content { display: block; }
+            .mobile-nav-links .dropdown-content a { font-size: 1.2rem; padding: 10px; color: #ddd; }
+
+            .mobile-social-links { display: flex; margin-top: 50px; gap: 25px; }
+            .mobile-social-links a { color: #fff; transition: color 0.3s ease, transform 0.3s ease; }
+            .mobile-social-links a:hover { color: #ff6b35; transform: scale(1.1); }
+            .mobile-social-links svg { width: 30px; height: 30px; fill: currentColor; }
+            
+            .category-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .showcase-grid { grid-template-columns: 1fr; gap: 20px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-image-container { position: static; max-width: 350px; margin: 0 auto; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 50px; }
+            
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-column { align-items: center; }
+            .footer-column ul { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <div class="nav-content">
+        <a href="#home" class="logo">LakChao</a>
+        
+        <ul class="desktop-nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#services">บริการ/ราคา</a></li>
+            
+            <li class="dropdown">
+                <a href="#our-works">ผลงาน ▾</a>
+                <div class="dropdown-content">
+                    <a href="photography_gallery.html">ภาพนิ่ง</a>
+                    <a href="video_gallery.html">วีดิโอ</a>
+                    <a href="#">กราฟฟิค</a>
+                </div>
+            </li>    
+            
+            <li><a href="#about">เกี่ยวกับเรา</a></li>    
+            <li><a href="#" class="js-open-contact-modal">ติดต่อ</a></li>
+        </ul>
+        <div class="desktop-social-links">
+            <a href="https://www.facebook.com/profile.php?id=61577887268334" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.81C10.44 7.31 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10.01 10.01 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg></a>
+            <a href="https://www.instagram.com/jedna.official/?theme=dark" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg></a>
+            <a href="https://www.youtube.com/@jednagang" target="_blank" aria-label="Youtube"><svg viewBox="0 0 24 24"><path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.08C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.73,18.78 17.92,18.84C17.13,18.91 16.44,18.94 15.84,18.94L15,19C12.81,19 11.2,18.84 10.17,18.56C9.27,18.31 8.69,17.73 8.44,16.83C8.31,16.36 8.22,15.73 8.16,14.92C8.09,14.13 8.06,13.44 8.06,12.84L8,12C8,9.81 8.16,8.2 8.44,7.17C8.69,6.27 9.27,5.69 10.17,5.44C11.2,5.16 12.81,5 15,5L15.84,5.06C16.44,5.06 17.13,5.09 17.92,5.16C18.73,5.22 19.36,5.31 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z"/></svg></a>
+            <a href="https://www.tiktok.com/@jednagang" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6,6.22C16.6,8.26 15.19,10.04 13.3,10.45V16.76C13.3,18.9 11.58,20.71 9.53,20.71C7.48,20.71 5.76,18.9 5.76,16.76C5.76,14.62 7.48,12.82 9.53,12.82C9.84,12.82 10.15,12.86 10.44,12.94V10.18C10.44,10.1 10.4,10.03 10.32,9.99C6.6,8.31 4.28,4.55 4.88,0.73C4.91,0.53 5.04,0.34 5.22,0.23C5.4,0.13 5.62,0.1 5.82,0.15C9.9,1.16 11.45,4.61 11.58,6.85C11.58,6.96 11.68,7.06 11.8,7.06C12,7.06 12.2,7.05 12.39,7.03C14.7,6.58 16.6,6.22 16.6,6.22Z"/></svg></a>
+        </div>
+        
+        <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+    </div>
+</nav>
+
+<div class="nav-menu-container" id="navMenuContainer"> 
+    <button class="close-menu-btn" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+    <ul class="mobile-nav-links">
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#services">บริการ/ราคา</a></li>
+        <li class="dropdown mobile-dropdown">
+            <a class="mobile-dropbtn">ผลงาน ▾</a>
+            <div class="dropdown-content">
+                <a href="photography_gallery.html" class="menu-link">ภาพนิ่ง</a>
+                <a href="video_gallery.html" class="menu-link">วีดิโอ</a>
+                <a href="#" class="menu-link">กราฟฟิค</a>
+            </div>
+        </li>
+        <li><a href="#about">เกี่ยวกับเรา</a></li>
+        <li><a href="#" class="js-open-contact-modal">ติดต่อ</a></li>
+    </ul>
+    <div class="mobile-social-links">
+        <a href="https://www.facebook.com/profile.php?id=61577887268334" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.81C10.44 7.31 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10.01 10.01 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg></a>
+        <a href="https://www.instagram.com/jedna.official/?theme=dark" target="_blank"><svg viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg></a>
+        <a href="https://www.youtube.com/@jednagang" target="_blank"><svg viewBox="0 0 24 24"><path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.08C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.73,18.78 17.92,18.84C17.13,18.91 16.44,18.94 15.84,18.94L15,19C12.81,19 11.2,18.84 10.17,18.56C9.27,18.31 8.69,17.73 8.44,16.83C8.31,16.36 8.22,15.73 8.16,14.92C8.09,14.13 8.06,13.44 8.06,12.84L8,12C8,9.81 8.16,8.2 8.44,7.17C8.69,6.27 9.27,5.69 10.17,5.44C11.2,5.16 12.81,5 15,5L15.84,5.06C16.44,5.06 17.13,5.09 17.92,5.16C18.73,5.22 19.36,5.31 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z"/></svg></a>
+        <a href="https://www.tiktok.com/@jednagang" target="_blank"><svg viewBox="0 0 24 24"><path d="M16.6,6.22C16.6,8.26 15.19,10.04 13.3,10.45V16.76C13.3,18.9 11.58,20.71 9.53,20.71C7.48,20.71 5.76,18.9 5.76,16.76C5.76,14.62 7.48,12.82 9.53,12.82C9.84,12.82 10.15,12.86 10.44,12.94V10.18C10.44,10.1 10.4,10.03 10.32,9.99C6.6,8.31 4.28,4.55 4.88,0.73C4.91,0.53 5.04,0.34 5.22,0.23C5.4,0.13 5.62,0.1 5.82,0.15C9.9,1.16 11.45,4.61 11.58,6.85C11.58,6.96 11.68,7.06 11.8,7.06C12,7.06 12.2,7.05 12.39,7.03C14.7,6.58 16.6,6.22 16.6,6.22Z"/></svg></a>
+    </div>
+</div>
+
+    <section class="hero" id="home">
+        <div class="hero-slideshow">
+            <div class="slide" style="background-image: url('image/1.jpg');"></div>
+            <div class="slide" style="background-image: url('image/2.png');"></div>
+            <div class="slide" style="background-image: url('image/3.png');"></div>
+            <div class="slide" style="background-image: url('image/4.jpg');"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1>LakChao Production</h1>
+            <p>ผลงานสร้างสรรค์โดยทีมโปรดักชัน</p>
+            <a href="#services" class="cta-button">ดูบริการของเรา</a>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding bg-dark">
+        <div class="container">
+            <h2 class="section-title fade-in">บริการของเรา</h2>
+
+            <div class="category-grid fade-in">
+                <div class="category-card" id="card-photo" onclick="activateTab('photo')">
+                    <svg class="category-icon" viewBox="0 0 24 24"><path d="M4,4H7L9,2H15L17,4H20A2,2 0 0,1 22,6V18A2,2 0 0,1 20,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9Z" /></svg>
+                    <h3>ภาพนิ่ง</h3>
+                    <p>บริการถ่ายภาพโปรไฟล์ งานอีเวนต์ สินค้า และแฟชั่น</p>
+                    <button class="btn-outline">ดูแพ็กเกจราคา</button>
+                </div>
+                <div class="category-card" id="card-video" onclick="activateTab('video')">
+                    <svg class="category-icon" viewBox="0 0 24 24"><path d="M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z" /></svg>
+                    <h3>วีดิโอ</h3>
+                    <p>ผลิตหนังสั้น สารคดี โฆษณา และรายการแบบครบวงจร</p>
+                    <button class="btn-outline">ดูแพ็กเกจราคา</button>
+                </div>
+                <div class="category-card" id="card-graphic" onclick="activateTab('graphic')">
+                    <svg class="category-icon" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12C20,13.9 19.3,15.7 18.2,17.1L16.8,15.7C17.5,14.6 18,13.3 18,12A6,6 0 0,0 12,6A6,6 0 0,0 6,12C6,13.3 6.5,14.6 7.2,15.7L5.8,17.1C4.7,15.7 4,13.9 4,12A8,8 0 0,1 12,4M12,8A4,4 0 0,1 16,12C16,12.8 15.8,13.6 15.3,14.2L13.9,12.8C14,12.6 14,12.3 14,12A2,2 0 0,0 12,10A2,2 0 0,0 10,12C10,12.3 10,12.6 10.1,12.8L8.7,14.2C8.2,13.6 8,12.8 8,12A4,4 0 0,1 12,8Z" /></svg>
+                    <h3>กราฟฟิค</h3>
+                    <p>ออกแบบโปสเตอร์ โลโก้ สื่อโฆษณา และแบนเนอร์ต่างๆ</p>
+                    <button class="btn-outline">ดูแพ็กเกจราคา</button>
+                </div>
+            </div>
+
+            <div id="pricing-photo" class="pricing-section-container">
+                <h3 class="pricing-section-title">แพ็กเกจภาพนิ่ง</h3>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="package-name">Package เริ่มต้น</div>
+                        <div class="package-price">฿3,000</div>
+                        <ul class="feature-list" style="margin-top: 20px;">
+                            <li><span class="icon check">✔</span> ถ่ายภาพครึ่งวัน</li>
+                            <li><span class="icon check">✔</span> โปรไฟล์</li>
+                            <li><span class="icon check">✔</span> ปริญญา</li>
+                            <li><span class="icon check">✔</span> พอร์ตเทรต</li>
+                            <li><span class="icon check">✔</span> ส่งงาน 5–7 วัน</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card" style="border-color: #ff6b35;">
+                        <div class="package-name" style="color:#ff6b35;">Package มาตรฐาน</div>
+                        <div class="package-price">฿6,000</div>
+                        <ul class="feature-list" style="margin-top: 20px;">
+                            <li><span class="icon check">✔</span> ถ่ายภาพเต็มวัน</li>
+                            <li><span class="icon check">✔</span> พรีเวดดิ้ง</li>
+                            <li><span class="icon check">✔</span> อีเว้น</li>
+                            <li><span class="icon check">✔</span> งานบวช</li>
+                            <li><span class="icon check">✔</span> งานแต่ง</li>
+                            <li><span class="icon check">✔</span> ส่งงาน 5-10 วัน</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="package-name">Package พรีเมียม</div>
+                        <div class="package-price">฿12,000</div>
+                        <ul class="feature-list" style="margin-top: 20px;">
+                            <li><span class="icon check">✔</span> ถ่ายภาพเต็มวัน + ไฟสตูดิโอ</li>
+                            <li><span class="icon check">✔</span> พรีเวดดิ้งจริงจัง</li>
+                            <li><span class="icon check">✔</span> ส่งงานเร็ว 3–7 วัน</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="view-portfolio-wrapper">
+                    <a href="photography_gallery.html" class="cta-button">ดูผลงานภาพนิ่ง</a>
+                </div>
+            </div>
+
+            <div id="pricing-video" class="pricing-section-container">
+                <h3 class="pricing-section-title">แพ็กเกจโปรดักชันวีดิโอ</h3>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="package-name">Package เริ่มต้น</div>
+                        <div class="package-price">฿1,000</div>
+                        <div class="feature-category">Pre-Production</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> คัดเลือกนักแสดง</li>
+                            <li><span class="icon check">✔</span> ดูสถานที่ก่อนถ่ายทำ</li>
+                            <li><span class="icon cross">✖</span> เขียนโครงเรื่อง</li>
+                        </ul>
+                        <div class="feature-category">Production - 1 day</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> ตากล้อง</li>
+                            <li><span class="icon cross">✖</span> ผู้ช่วยตากล้อง</li>
+                            <li><span class="icon cross">✖</span> ผู้ช่วยผู้กำกับ</li>
+                            <li><span class="icon cross">✖</span> ผู้ควบคุมงาน</li>
+                            <li><span class="icon check">✔</span> ผู้กำกับ</li>
+                        </ul>
+                        <div class="feature-category">อุปกรณ์</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> Camera: DSLR set</li>
+                            <li><span class="icon cross">✖</span> Camera B</li>
+                            <li><span class="icon cross">✖</span> Drone</li>
+                            <li><span class="icon check">✔</span> Wireless mic</li>
+                            <li><span class="icon cross">✖</span> Sound operator</li>
+                            <li><span class="icon check">✔</span> Lighting set</li>
+                        </ul>
+                        <div class="feature-category">Post-Production</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> Edit: 2 times</li>
+                            <li><span class="icon check">✔</span> Text: Basic</li>
+                            <li><span class="icon check">✔</span> Color Grading</li>
+                            <li><span class="icon check">✔</span> Song: Free Copy Right</li>
+                        </ul>
+                        <div class="feature-category">Extra services</div>
+                        <ul class="feature-list">
+                            <li><span class="icon cross">✖</span> Talent</li>
+                            <li><span class="icon cross">✖</span> Makeup and hair</li>
+                            <li><span class="icon cross">✖</span> Animation and CG</li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-card" style="border-color: #ff6b35;">
+                        <div class="package-name" style="color:#ff6b35;">Package มาตรฐาน</div>
+                        <div class="package-price">฿5,000</div>
+                        <div class="feature-category">Pre-Production</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> คัดเลือกนักแสดง</li>
+                            <li><span class="icon check">✔</span> ดูสถานที่ก่อนถ่ายทำ</li>
+                            <li><span class="icon check">✔</span> เขียนโครงเรื่อง</li>
+                        </ul>
+                        <div class="feature-category">Production - 1 day</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> ตากล้อง</li>
+                            <li><span class="icon check">✔</span> ผู้ช่วยตากล้อง</li>
+                            <li><span class="icon cross">✖</span> ผู้ช่วยผู้กำกับ</li>
+                            <li><span class="icon check">✔</span> ผู้ควบคุมงาน</li>
+                            <li><span class="icon check">✔</span> ผู้กำกับ</li>
+                        </ul>
+                        <div class="feature-category">อุปกรณ์</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> Camera: DSLR set</li>
+                            <li><span class="icon check">✔</span> Camera B</li>
+                            <li><span class="icon cross">✖</span> Drone</li>
+                            <li><span class="icon check">✔</span> Wireless mic</li>
+                            <li><span class="icon check">✔</span> Sound operator</li>
+                            <li><span class="icon check">✔</span> Lighting set</li>
+                        </ul>
+                        <div class="feature-category">Post-Production</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> Edit: 2 times</li>
+                            <li><span class="icon check">✔</span> Text: Basic</li>
+                            <li><span class="icon check">✔</span> Color Grading</li>
+                            <li><span class="icon check">✔</span> Song: Free Copy Right</li>
+                        </ul>
+                        <div class="feature-category">Extra services</div>
+                        <ul class="feature-list">
+                            <li><span class="icon cross">✖</span> Talent</li>
+                            <li><span class="icon cross">✖</span> Makeup and hair</li>
+                            <li><span class="icon cross">✖</span> Animation and CG</li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="package-name">Package พรีเมียม</div>
+                        <div class="package-price">฿10,000</div>
+                        <div class="feature-category">Pre-Production</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> คัดเลือกนักแสดง</li>
+                            <li><span class="icon check">✔</span> ดูสถานที่ก่อนถ่ายทำ</li>
+                            <li><span class="icon check">✔</span> เขียนโครงเรื่อง</li>
+                        </ul>
+                        <div class="feature-category">Production - 1 day</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> ตากล้อง</li>
+                            <li><span class="icon check">✔</span> ผู้ช่วยตากล้อง</li>
+                            <li><span class="icon check">✔</span> ผู้ช่วยผู้กำกับ</li>
+                            <li><span class="icon check">✔</span> ผู้ควบคุมงาน</li>
+                            <li><span class="icon check">✔</span> ผู้กำกับ</li>
+                        </ul>
+                        <div class="feature-category">อุปกรณ์</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> Camera: DSLR set</li>
+                            <li><span class="icon check">✔</span> Camera B</li>
+                            <li><span class="icon check">✔</span> Drone</li>
+                            <li><span class="icon check">✔</span> Wireless mic</li>
+                            <li><span class="icon check">✔</span> Sound operator</li>
+                            <li><span class="icon check">✔</span> Lighting set</li>
+                        </ul>
+                        <div class="feature-category">Post-Production</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> Edit: 2 times</li>
+                            <li><span class="icon check">✔</span> Text: Basic</li>
+                            <li><span class="icon check">✔</span> Color Grading</li>
+                            <li><span class="icon check">✔</span> Song: Free Copy Right</li>
+                        </ul>
+                        <div class="feature-category">Extra services</div>
+                        <ul class="feature-list">
+                            <li><span class="icon check">✔</span> Talent</li>
+                            <li><span class="icon check">✔</span> Makeup and hair</li>
+                            <li><span class="icon check">✔</span> Animation and CG</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="view-portfolio-wrapper">
+                    <a href="video_gallery.html" class="cta-button">ดูผลงานวีดิโอ</a>
+                </div>
+            </div>
+
+            <div id="pricing-graphic" class="pricing-section-container">
+                <h3 class="pricing-section-title">แพ็กเกจกราฟฟิคดีไซน์</h3>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="package-name">Package เริ่มต้น</div>
+                        <div class="package-price">฿XXX</div>
+                        <ul class="feature-list" style="margin-top: 20px;">
+                            <li><span class="icon check">✔</span> ออกแบบ 1 ชิ้นงาน</li>
+                            <li><span class="icon check">✔</span> แก้ไขงานได้ 2 ครั้ง</li>
+                            <li><span class="icon cross">✖</span> ไฟล์ต้นฉบับ (Source File)</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card" style="border-color: #ff6b35;">
+                        <div class="package-name" style="color:#ff6b35;">Package มาตรฐาน</div>
+                        <div class="package-price">฿XXX</div>
+                        <ul class="feature-list" style="margin-top: 20px;">
+                            <li><span class="icon check">✔</span> ออกแบบ 3 ชิ้นงาน</li>
+                            <li><span class="icon check">✔</span> แก้ไขงานได้ 3 ครั้ง</li>
+                            <li><span class="icon check">✔</span> ไฟล์ต้นฉบับ (Source File)</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="package-name">Package พรีเมียม</div>
+                        <div class="package-price">฿XXX</div>
+                        <ul class="feature-list" style="margin-top: 20px;">
+                            <li><span class="icon check">✔</span> ออกแบบ 5 ชิ้นงาน + โลโก้</li>
+                            <li><span class="icon check">✔</span> แก้ไขงานได้ไม่จำกัด</li>
+                            <li><span class="icon check">✔</span> ไฟล์ต้นฉบับ (Source File)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="view-portfolio-wrapper">
+                    <a href="#" class="cta-button">ดูผลงานกราฟฟิค</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="our-works" class="section-padding bg-black">
+        <div class="container">
+            <h2 class="section-title fade-in">ผลงานของเรา</h2>
+            <div class="showcase-grid fade-in">
+                
+                <a href="photography_gallery.html" class="showcase-item">
+                    <img src="image/photo.jpg" alt="ผลงานภาพนิ่ง">
+                    <div class="showcase-overlay">
+                        <h3 class="showcase-title">ภาพนิ่ง</h3>
+                        <p class="showcase-desc">ดูผลงานทั้งหมด ➞</p>
+                    </div>
+                </a>
+
+                <a href="video_gallery.html" class="showcase-item">
+                    <img src="image/video.png" alt="ผลงานวีดิโอ">
+                    <div class="showcase-overlay">
+                        <h3 class="showcase-title">วีดิโอ</h3>
+                        <p class="showcase-desc">ดูผลงานทั้งหมด ➞</p>
+                    </div>
+                </a>
+
+                <a href="#" class="showcase-item">
+                    <img src="image/designer.jpg" alt="ผลงานกราฟฟิค">
+                    <div class="showcase-overlay">
+                        <h3 class="showcase-title">กราฟฟิค</h3>
+                        <p class="showcase-desc">ดูผลงานทั้งหมด ➞</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-dark" id="about">
+        <div class="container fade-in">
+            <div class="about-grid">
+                <div class="about-image-container" style="display: flex; align-items: center; justify-content: center;">
+                    <img src="image/logo.png" alt="LakChao Production Logo" style="border: none; border-radius: 0; max-width: 80%; object-fit: contain; background: transparent;">
+                </div>
+    
+                <div class="about-info-container">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 25px;">เกี่ยวกับเรา</h2>
+                    <p class="about-intro">
+                        <strong>LakChao Production</strong> คือบริษัทโปรดักชั่นเฮาส์ที่ให้บริการสร้างสรรค์สื่อแบบครบจบในที่เดียว (One-Stop Production Service) เรามุ่งเน้นการผลิตผลงานคุณภาพสูงที่ตอบโจทย์เป้าหมายทางธุรกิจของคุณ ตั้งแต่ขั้นตอนการคิดคอนเซปต์ (Pre-Production) การถ่ายทำด้วยมาตรฐานสากล (Production) ไปจนถึงกระบวนการตัดต่อและแต่งสี (Post-Production)
+                    </p>
+                    <p>
+                        ด้วยทีมงานคนรุ่นใหม่ที่เปี่ยมไปด้วยประสบการณ์และความคิดสร้างสรรค์ เราพร้อมยกระดับแบรนด์ของคุณผ่านการเล่าเรื่องที่ทรงพลังและภาพลักษณ์ที่โดดเด่น ไม่ว่าจะเป็นงานภาพนิ่ง วิดีโอโฆษณา หรือกราฟิกดีไซน์
+                    </p>
+    
+                    <div class="about-subsection">
+                        <h3>ประสบการณ์</h3>
+                        <ul class="experience-list">
+                            <li><span class="highlight">&#10003;</span> ทีมงานมืออาชีพที่มีประสบการณ์ตรงในอุตสาหกรรมสื่อและโฆษณามาอย่างยาวนาน</li>
+                            <li><span class="highlight">&#10003;</span> การันตีคุณภาพด้วยผลงานกว่า 100 โปรเจกต์ที่ส่งมอบสำเร็จและตอบโจทย์ธุรกิจ</li>
+                            <li><span class="highlight">&#10003;</span> เชี่ยวชาญการผลิตสื่อทุกรูปแบบ ตั้งแต่ระดับ SMEs ไปจนถึงระดับองค์กรใหญ่</li>
+                            <li><span class="highlight">&#10003;</span> ระบบการทำงานที่มีประสิทธิภาพ มั่นใจได้ในเรื่องคุณภาพและกรอบเวลาที่ชัดเจน</li>
+                        </ul>
+                    </div>
+    
+                    <div class="about-subsection">
+                        <h3>ทักษะ (Skills)</h3>
+                        <div class="skills-category">
+                            <h4>ซอฟต์แวร์:</h4>
+                            <p>Premiere Pro, Photoshop, Lightroom, Illustrator, DaVinci Resolve</p>
+                        </div>
+                        <div class="skills-category">
+                            <h4>งานโปรดักชั่น:</h4>
+                            <p>กำกับภาพ, จัดไฟ, วางแผนการถ่ายทำ, งานตัดต่อ และดูแลโปรเจกต์ในภาพรวม</p>
+                        </div>
+                    </div>
+    
+                    <div class="about-subsection">
+                         <h3>Contact</h3>
+                         <div class="contact-links">
+                            <a href="mailto:jedna.official@gmail.com">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5l-8-5h16zm0 12H4V8l8 5l8-5v10z"/></svg>
+                            lakchao.official@gmail.com
+                            </a>
+                            <a href="tel:0988788103">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24c1.12.37 2.33.57 3.57.57c.55 0 1 .45 1 1V20c0 .55-.45 1-1 1c-9.39 0-17-7.61-17-17c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1c0 1.25.2 2.45.57 3.57c.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            083-593-8522
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-section fade-in">
+                <h2 class="section-title">ทีมงานของเรา</h2>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="image/team1.jpg" alt="ชื่อทีมงาน 1">
+                        <h4>พิทูร โชคนันทนา</h4>
+                        <p>CEO</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team2.jpg" alt="ชื่อทีมงาน 2">
+                        <h4>วัชรวิทย์ คำพร</h4>
+                        <p>Admin/Finance</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team3.jpg" alt="ชื่อทีมงาน 3">
+                        <h4>ชลสิทธิ์ นิลศิริ</h4>
+                        <p>Marketing Manager</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team4.jpg" alt="ชื่อทีมงาน 4">
+                        <h4>นวรัตน์ โสโท</h4>
+                        <p>Sales Executive</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team5.jpg" alt="ชื่อทีมงาน 5">
+                        <h4>ปนัดดา ชัยมัฌชิม</h4>
+                        <p>Creative Director </p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team6.jpg" alt="ชื่อทีมงาน 6">
+                        <h4>พุฒิพงศ์ พิมพิลา</h4>
+                        <p>Script Writer / Content Creator</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team7.jpg" alt="ชื่อทีมงาน 7">
+                        <h4>เสฏฐวุฒิ ชัยสีหา</h4>
+                        <p>Videographer</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team8.jpg" alt="ชื่อทีมงาน 8">
+                        <h4>นที ศรีสอาด</h4>
+                        <p>Camera man</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team9.jpg" alt="ชื่อทีมงาน 9">
+                        <h4>ณตศพล นานรัมย์</h4>
+                        <p>Video Editor</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team10.jpg" alt="ชื่อทีมงาน 10">
+                        <h4>วุฒิภัทร ราชพลแสน </h4>
+                        <p>Video Editor</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="image/team11.jpg" alt="ชื่อทีมงาน 11">
+                        <h4>ธีรภัทร ฆารชม</h4>
+                        <p>Graphic & Motion Designer</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="footer-container fade-in">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <a href="#home" class="footer-logo">LAKCHAO PRODUCTION</a>
+                    <button class="footer-cta-button js-open-contact-modal">ติดต่อเรา</button>
+                </div>
+
+                <div class="footer-column">
+                    <h4>ข้อมูลติดต่อ</h4>
+                    <p>lakchao.official@gmail.com</p>
+                    <p>โทร: 083-593-8522</p>
+                    <p>Line: @lakchao</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>เมนู</h4>
+                    <ul>
+                        <li><a href="#home">หน้าแรก</a></li>
+                        <li><a href="#services">บริการ/แพ็กเกจ</a></li>
+                        <li><a href="#our-works">ผลงาน</a></li>
+                        <li><a href="#about">เกี่ยวกับเรา</a></li>
+                        <li><a href="#" class="js-open-contact-modal">ติดต่อ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>ติดตามเรา</h4>
+                    <ul>
+                        <li><a href="https://www.facebook.com/profile.php?id=61577887268334" target="_blank">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/jedna.official/?theme=dark" target="_blank">Instagram</a></li>
+                        <li><a href="https://www.youtube.com/@jednagang" target="_blank">Youtube</a></li>
+                        <li><a href="https://www.tiktok.com/@jednagang" target="_blank">TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LakChao Production. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-btn">&times;</button>
+            <h3>ช่องทางการติดต่อ</h3>
+            <div class="modal-contact-links">
+                <a href="https://www.facebook.com/profile.php?id=61577887268334" target="_blank" class="contact-option">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.81C10.44 7.31 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10.01 10.01 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/jedna.official/?theme=dark" target="_blank" class="contact-option">
+                    <svg viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://www.youtube.com/@jednagang" target="_blank" class="contact-option">
+                    <svg viewBox="0 0 24 24"><path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.08C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.73,18.78 17.92,18.84C17.13,18.91 16.44,18.94 15.84,18.94L15,19C12.81,19 11.2,18.84 10.17,18.56C9.27,18.31 8.69,17.73 8.44,16.83C8.31,16.36 8.22,15.73 8.16,14.92C8.09,14.13 8.06,13.44 8.06,12.84L8,12C8,9.81 8.16,8.2 8.44,7.17C8.69,6.27 9.27,5.69 10.17,5.44C11.2,5.16 12.81,5 15,5L15.84,5.06C16.44,5.06 17.13,5.09 17.92,5.16C18.73,5.22 19.36,5.31 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z"/></svg>
+                    <span>Youtube</span>
+                </a>
+                <a href="https://www.tiktok.com/@jednagang" target="_blank" class="contact-option">
+                    <svg viewBox="0 0 24 24"><path d="M16.6,6.22C16.6,8.26 15.19,10.04 13.3,10.45V16.76C13.3,18.9 11.58,20.71 9.53,20.71C7.48,20.71 5.76,18.9 5.76,16.76C5.76,14.62 7.48,12.82 9.53,12.82C9.84,12.82 10.15,12.86 10.44,12.94V10.18C10.44,10.1 10.4,10.03 10.32,9.99C6.6,8.31 4.28,4.55 4.88,0.73C4.91,0.53 5.04,0.34 5.22,0.23C5.4,0.13 5.62,0.1 5.82,0.15C9.9,1.16 11.45,4.61 11.58,6.85C11.58,6.96 11.68,7.06 11.8,7.06C12,7.06 12.2,7.05 12.39,7.03C14.7,6.58 16.6,6.22 16.6,6.22Z"/></svg>
+                    <span>TikTok</span>
+                </a>
+                <a href="https://line.me/ti/p/3AN91uKpbU" target="_blank" class="contact-option">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" xml:space="preserve"><path d="M21.2,5.2H2.8C2,5.2,1.3,5.8,1.3,6.6v10.7c0,0.8,0.7,1.5,1.5,1.5h18.3c0.8,0,1.5-0.7,1.5-1.5V6.6C22.7,5.8,22,5.2,21.2,5.2z M19.4,7.5c0.3,0,0.6,0.3,0.6,0.6c0,0.3-0.3,0.6-0.6,0.6c-0.3,0-0.6-0.3-0.6-0.6C18.8,7.8,19.1,7.5,19.4,7.5z M17.6,7.5c0.3,0,0.6,0.3,0.6,0.6c0,0.3-0.3,0.6-0.6,0.6c-0.3,0-0.6-0.3-0.6-0.6C17,7.8,17.3,7.5,17.6,7.5z M10.4,12.3c-0.7,0-1.2-0.5-1.2-1.2c0-0.7,0.5-1.2,1.2-1.2c0.7,0,1.2,0.5,1.2,1.2C11.6,11.8,11,12.3,10.4,12.3z M13.8,12.3c-0.7,0-1.2-0.5-1.2-1.2c0-0.7,0.5-1.2,1.2-1.2c0.7,0,1.2,0.5,1.2,1.2C14.9,11.8,14.4,12.3,13.8,12.3z M6,12.8c-1.3,0-2.3-1-2.3-2.3s1-2.3,2.3-2.3s2.3,1,2.3,2.3S7.3,12.8,6,12.8z M15,16H9c-0.4,0-0.8-0.4-0.8-0.8v-0.5c0-0.4,0.4-0.8,0.8-0.8h6c0.4,0,0.8,0.4,0.8,0.8v0.5C15.8,15.6,15.4,16,15,16z"/></svg>
+                    <span>Line</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === Tab System Logic ===
+        function activateTab(tabId) {
+            const allPricingSections = document.querySelectorAll('.pricing-section-container');
+            allPricingSections.forEach(section => { section.classList.remove('active'); });
+
+            const allCards = document.querySelectorAll('.category-card');
+            allCards.forEach(card => { card.classList.remove('active'); });
+
+            const targetSection = document.getElementById('pricing-' + tabId);
+            if(targetSection) {
+                targetSection.classList.add('active');
+                const yOffset = -100;
+                const y = targetSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            }
+
+            const targetCard = document.getElementById('card-' + tabId);
+            if(targetCard) { targetCard.classList.add('active'); }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling 
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href') !== '#' && !this.closest('.dropdown-content') && !this.classList.contains('mobile-dropbtn')) {
+                        e.preventDefault();
+                        
+                        const navMenuContainer = document.getElementById('navMenuContainer');
+                        if (navMenuContainer.classList.contains('open')) {
+                            closeMobileMenu();
+                        }
+
+                        const targetId = this.getAttribute('href');
+                        const target = document.querySelector(targetId);
+                        if (target) {
+                            const navHeight = document.querySelector('.nav').offsetHeight;
+                            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // Scroll animations
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+            // Navigation background on scroll
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('.nav');
+                if (window.scrollY > 50) {
+                    nav.style.background = 'rgba(0, 0, 0, 0.95)';
+                    nav.style.backdropFilter = 'blur(15px)';
+                } else {
+                    nav.style.background = 'rgba(0, 0, 0, 0.9)';
+                    nav.style.backdropFilter = 'blur(10px)';
+                }
+            });
+            
+            // Mobile Menu Logic
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const navMenuContainer = document.getElementById('navMenuContainer');
+            const closeMenuBtn = document.getElementById('closeMenuBtn');
+            const navLinksInMenu = navMenuContainer.querySelectorAll('a.menu-link, a:not(.mobile-dropbtn)');
+
+            function openMobileMenu() {
+                navMenuContainer.classList.add('open');
+                hamburgerMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                navMenuContainer.classList.remove('open');
+                hamburgerMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            hamburgerMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (navMenuContainer.classList.contains('open')) { closeMobileMenu(); } else { openMobileMenu(); }
+            });
+
+            closeMenuBtn.addEventListener('click', closeMobileMenu);
+            
+            navLinksInMenu.forEach(link => {
+                if (!link.closest('.mobile-social-links') && !link.classList.contains('mobile-dropbtn') && !link.closest('.dropdown-content')) {
+                    link.addEventListener('click', closeMobileMenu);
+                }
+            });
+
+            const mobileDropBtn = document.querySelector('.mobile-dropbtn');
+            const mobileDropdown = document.querySelector('.mobile-dropdown');
+            if(mobileDropBtn) {
+                mobileDropBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    mobileDropdown.classList.toggle('active');
+                });
+            }
+
+            // Contact Modal Logic
+            const contactModal = document.getElementById('contactModal');
+            const allOpenModalBtns = document.querySelectorAll('.js-open-contact-modal');
+            const closeModalBtn = contactModal.querySelector('.modal-close-btn');
+
+            function openContactModal(e) {
+                e.preventDefault();
+                contactModal.classList.add('visible');
+            }
+
+            function closeContactModal() {
+                contactModal.classList.remove('visible');
+            }
+
+            allOpenModalBtns.forEach(btn => {
+                btn.addEventListener('click', openContactModal);
+            });
+
+            closeModalBtn.addEventListener('click', closeContactModal);
+
+            contactModal.addEventListener('click', function(event) {
+                if (event.target === contactModal) { closeContactModal(); }
+            });
+        });
+    </script>
+</body>
+</html>
